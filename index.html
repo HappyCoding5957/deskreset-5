@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeskReset 5 — 60-Second Desk Stiffness Check &amp; 5-Min Daily Mobility Plan</title>
+  <meta name="description" content="Take a 60-second desk stiffness check and get a personalized 5-minute daily chair mobility &amp; posture routine built for remote work." />
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #f3f7f8;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #dbe4ea;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #e6f7f4;
+      --coral: #e11d48;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .shell {
+      width: 100%; max-width: 560px; min-height: 100vh;
+      margin: 0 auto; padding: 16px 16px 40px;
+      display: flex; flex-direction: column;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 2px 14px;
+    }
+    .logo { font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+    .logo-badge { width: 26px; height: 26px; border-radius: 8px; background: var(--teal); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; }
+    .step-badge { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .prog-track { width: 100%; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; margin-bottom: 18px; }
+    .prog-fill { height: 100%; width: 0%; background: var(--teal); transition: width .22s ease; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px 20px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    .pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      background: var(--teal-soft); color: var(--teal-dark); margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.55rem, 5vw, 2.05rem); line-height: 1.18; margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.32rem; line-height: 1.25; margin: 0 0 8px; }
+    p.sub { color: var(--muted); margin: 0 0 18px; font-size: 0.96rem; }
+
+    .btn {
+      width: 100%; border: 0; border-radius: 14px; padding: 15px 18px;
+      font-size: 1rem; font-weight: 800; cursor: pointer; transition: transform .12s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--teal); color: #fff; box-shadow: 0 8px 22px rgba(13, 148, 136, 0.25); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); margin-top: 10px; padding: 11px; font-size: 0.9rem; }
+
+    .opt-list { display: grid; gap: 10px; margin: 16px 0 6px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 14px 16px; border-radius: 14px;
+      border: 2px solid var(--border); background: #fff; color: var(--ink);
+      font-size: 0.96rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .opt-btn:hover, .opt-btn.selected { border-color: var(--teal); background: var(--teal-soft); }
+
+    .score-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px; border-radius: 16px; background: #fff1f2; border: 1px solid #fecdd3; margin: 12px 0 16px;
+    }
+    .score-num { font-size: 2rem; font-weight: 900; color: var(--coral); line-height: 1; }
+    .drill-item {
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; background: #f8fafc;
+    }
+    .drill-item strong { display: block; font-size: 0.96rem; color: var(--teal-dark); }
+    .drill-item span { font-size: 0.85rem; color: var(--muted); }
+
+    .paywall-card {
+      border: 2px solid var(--teal); border-radius: 18px; padding: 20px; background: linear-gradient(180deg, #ffffff, #f0fdfa);
+      margin-top: 12px;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 12px; }
+    .price-main { font-size: 2.15rem; font-weight: 900; color: var(--teal-dark); }
+    .price-strike { text-decoration: line-through; color: var(--muted); font-size: 1rem; }
+    ul.perks { list-style: none; padding: 0; margin: 0 0 16px; font-size: 0.9rem; }
+    ul.perks li { padding-left: 20px; position: relative; margin-bottom: 6px; }
+    ul.perks li::before { content: "+"; position: absolute; left: 0; color: var(--teal); font-weight: 900; }
+
+    .disclaimer { font-size: 0.76rem; color: var(--muted); text-align: center; margin-top: 16px; }
+    .email-box {
+      display: none; margin-top: 14px; padding: 14px; border-radius: 14px;
+      background: #eff6ff; border: 1px solid #bfdbfe;
+    }
+    .email-box.open { display: block; }
+    .email-box input {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+      margin: 8px 0 10px; font-size: 0.95rem;
+    }
+    .stats-drawer {
+      display: none; margin-top: 16px; padding: 14px; border-radius: 14px;
+      background: #0f172a; color: #e2e8f0; font-size: 0.82rem; font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="logo"><span class="logo-badge">D5</span><span>DeskReset 5</span></div>
+      <div class="step-badge" id="stepLabel">60-Second Check</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+
+    <main id="appCard" class="card"></main>
+
+    <div class="disclaimer">
+      General wellness &amp; daily desk mobility habits only. Not medical diagnosis, physical therapy, or pain treatment advice.
+    </div>
+    <div id="statsDrawer" class="stats-drawer"></div>
+  </div>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        { id: 'sit_hours', q: 'How many hours a day do you sit at a screen?', opts: ['Under 4 hours', '4 to 6 hours', '6 to 9 hours', '9+ hours daily'] },
+        { id: 'zone', q: 'Which spot feels tightest by 3 PM?', opts: ['Neck & upper shoulders', 'Lower back', 'Tight hips / glutes', 'Wrists & mid-back'] },
+        { id: 'peak_time', q: 'When does desk stiffness hit hardest?', opts: ['Right after waking up', 'Afternoon (2 PM - 4 PM)', 'End of workday', 'All afternoon long'] },
+        { id: 'setup', q: 'What is your main desk setup?', opts: ['Laptop straight on desk', 'Single external monitor', 'Dual monitors', 'Standing / convertible desk'] },
+        { id: 'breaks', q: 'How often do you stand up between calls?', opts: ['Every 30-60 mins', 'Every 1-2 hours', 'Every 3+ hours', 'Almost never until done'] },
+        { id: 'past_streak', q: 'Why did past stretch routines fizzle out?', opts: ['30-45 min videos took too long', 'Not sure which moves fit me', 'Forgot during heavy work weeks', 'Too hard to do near my desk'] },
+        { id: 'space', q: 'Where can you do a 5-minute reset?', opts: ['Seated right in my chair', 'Standing beside my desk', 'Living room floor', 'Quiet office corner'] },
+        { id: 'trigger', q: 'Best daily 5-minute slot to stay consistent?', opts: ['Before morning coffee', 'Right after lunch', '3 PM afternoon break', 'Workday shutdown'] },
+        { id: 'intensity', q: 'What intensity works best in work clothes?', opts: ['Gentle seated resets (zero sweat)', 'Light standing mobility', 'Active hip & spine flow'] },
+        { id: 'goal', q: 'Your #1 focus for the next 14 days?', opts: ['Loosen 3 PM neck & back tension', 'Unlock tight seated hips', 'Build an automatic 5-min streak', 'Check posture more often'] }
+      ];
+
+      const DRILLS = {
+        'Neck & upper shoulders': [
+          ['Seated Chin Glide Reset (90s)', 'Gentle cervical alignment beside your monitor with 6 slow breaths.'],
+          ['Chair Thoracic Opener (90s)', 'Interlace hands behind head and extend upper spine over chair back.'],
+          ['Wall / Desk Scapular Slide (2m)', 'Slow shoulder blade depression drill to counter laptop rounding.']
+        ],
+        'Lower back': [
+          ['Seated Pelvic Tilt Flow (90s)', 'Alternate subtle anterior/posterior pelvic rocks to unload lumbar tension.'],
+          ['Standing Desk Spine Reach (90s)', 'Hands on desk edge, hinge hips back gently for controlled mid-back length.'],
+          ['Chair Figure-4 Lean (2m)', 'Gentle seated glute & piriformis opener right in your office chair.']
+        ],
+        'Tight hips / glutes': [
+          ['90/90 Chair Hip Swivel (90s)', 'Slow controlled internal/external hip rotations with upright torso.'],
+          ['Standing Split-Stance Reach (2m)', 'Open anterior hip flexors compressed by long sitting blocks.'],
+          ['Glute Activation Squeeze (90s)', '5-second isometric standing glute holds to wake up sleepy hips.']
+        ],
+        'Wrists & mid-back': [
+          ['Forearm & Flexor Desk Peel (90s)', 'Open mouse/keyboard tension safely along desk edge.'],
+          ['Seated Open-Book Twist (2m)', 'Controlled thoracic rotation targeting mid-back keyboard stiffness.'],
+          ['Shoulder Reset Roll (90s)', 'Slow backward scapular circles paired with deep nasal breathing.']
+        ]
+      };
+
+      const cfgPromise = fetch('./checkout.config.json', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : {})
+        .catch(() => ({}));
+
+      const state = { step: -1, answers: {}, previewLeft: 300, timerId: null };
+      const card = document.getElementById('appCard');
+      const stepLabel = document.getElementById('stepLabel');
+      const progFill = document.getElementById('progFill');
+
+      function logTelemetry(eventName, extra) {
+        try {
+          const arr = JSON.parse(localStorage.getItem('deskreset_events') || '[]');
+          arr.push({ event: eventName, ts: new Date().toISOString(), utm: location.search, ...extra });
+          localStorage.setItem('deskreset_events', JSON.stringify(arr.slice(-80)));
+        } catch (_) {}
+      }
+      logTelemetry('landing_view');
+
+      function computeScore() {
+        let s = 42;
+        if (state.answers.sit_hours && state.answers.sit_hours.includes('9+')) s += 24;
+        else if (state.answers.sit_hours && state.answers.sit_hours.includes('6 to 9')) s += 16;
+        if (state.answers.setup && state.answers.setup.includes('Laptop')) s += 12;
+        if (state.answers.breaks && (state.answers.breaks.includes('3+') || state.answers.breaks.includes('never'))) s += 14;
+        return Math.min(92, s);
+      }
+
+      function render() {
+        if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+        if (state.step === -1) {
+          stepLabel.textContent = '60-Second Check';
+          progFill.style.width = '5%';
+          card.innerHTML = `
+            <span class="pill">Built for 6–10 hr/day Desk Workers</span>
+            <h1>Stop Guessing Random Stretches At 3 PM.</h1>
+            <p class="sub">Answer 10 quick questions about your desk hours, laptop height, and tightest zone to get a <strong>custom 5-minute daily mobility plan</strong> you can do in work clothes.</p>
+            <button id="startQuizBtn" class="btn btn-primary" type="button">Take the 60-Second Stiffness Check</button>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:0.82rem;color:var(--muted);">
+              <span>+ Zero equipment</span>
+              <span>+ Fits coffee breaks</span>
+              <span>+ 10 quick taps</span>
+            </div>
+          `;
+          document.getElementById('startQuizBtn').onclick = () => {
+            logTelemetry('quiz_start');
+            state.step = 0;
+            render();
+          };
+          return;
+        }
+
+        if (state.step >= 0 && state.step < QUESTIONS.length) {
+          const item = QUESTIONS[state.step];
+          stepLabel.textContent = `Question ${state.step + 1} / ${QUESTIONS.length}`;
+          progFill.style.width = `${Math.round(((state.step + 1) / (QUESTIONS.length + 1)) * 100)}%`;
+          card.innerHTML = `
+            <span class="pill">Desk Profile &bull; Step ${state.step + 1}</span>
+            <h2>${item.q}</h2>
+            <div class="opt-list">
+              ${item.opts.map((opt, idx) => `<button type="button" class="opt-btn ${state.answers[item.id] === opt ? 'selected' : ''}" data-idx="${idx}"><span>${opt}</span><span>&rarr;</span></button>`).join('')}
+            </div>
+            <button type="button" id="backBtn" class="btn btn-ghost">&larr; Back</button>
+          `;
+          card.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.onclick = () => {
+              state.answers[item.id] = item.opts[Number(btn.dataset.idx)];
+              state.step += 1;
+              if (state.step === QUESTIONS.length) logTelemetry('quiz_complete', { answers: state.answers });
+              render();
+            };
+          });
+          document.getElementById('backBtn').onclick = () => {
+            state.step -= 1;
+            render();
+          };
+          return;
+        }
+
+        if (state.step === QUESTIONS.length) {
+          stepLabel.textContent = 'Your Custom Plan';
+          progFill.style.width = '92%';
+          const zone = state.answers.zone || 'Neck & upper shoulders';
+          const score = computeScore();
+          const drills = DRILLS[zone] || DRILLS['Neck & upper shoulders'];
+          card.innerHTML = `
+            <span class="pill">Custom 5-Min Mobility Plan Ready</span>
+            <h2>Focus Zone: ${zone}</h2>
+            <div class="score-banner">
+              <div>
+                <div style="font-size:0.78rem;font-weight:800;color:var(--coral);">DESK STIFFNESS INDEX</div>
+                <div style="font-size:0.86rem;color:var(--muted);">Trigger slot: ${state.answers.trigger || '3 PM afternoon break'}</div>
+              </div>
+              <div class="score-num">${score}/100</div>
+            </div>
+            ${drills.map(([t, d]) => `<div class="drill-item"><strong>${t}</strong><span>${d}</span></div>`).join('')}
+            <button type="button" id="goPaywallBtn" class="btn btn-primary" style="margin-top:6px;">Unlock Full 5-Min Daily Tracker &rarr;</button>
+          `;
+          document.getElementById('goPaywallBtn').onclick = () => {
+            logTelemetry('plan_to_paywall_click', { score, zone });
+            state.step = QUESTIONS.length + 1;
+            render();
+          };
+          return;
+        }
+
+        // Paywall Screen
+        stepLabel.textContent = 'Start Your Plan';
+        progFill.style.width = '100%';
+        const zone = state.answers.zone || 'Neck & upper shoulders';
+        card.innerHTML = `
+          <span class="pill">Personalized Daily Mobility Streak</span>
+          <h2>Stay Loose in 5 Minutes a Day — Right Beside Your Desk.</h2>
+          <p class="sub" style="margin-bottom:8px;">Everything configured for your <strong>${zone}</strong> focus and <strong>${state.answers.trigger || '3 PM'}</strong> schedule.</p>
+          <div class="paywall-card">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--teal-dark);text-transform:uppercase;">Annual DeskReset Pass &bull; Save 78%</div>
+            <div class="price-row">
+              <span class="price-main">$39 / year</span>
+              <span class="price-strike">$14.99/mo</span>
+            </div>
+            <div style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">Only $3.25/month billed annually &bull; 7-Day Risk-Free Guarantee</div>
+            <ul class="perks">
+              <li>Guided 5-minute timers tailored to ${zone}</li>
+              <li>Weekly posture re-check &amp; 14-day stiffness score trend</li>
+              <li>Calendar-friendly break prompts (zero equipment)</li>
+            </ul>
+            <button type="button" id="paywallBuyBtn" class="btn btn-primary">Start My 5-Min Reset ($39/yr)</button>
+          </div>
+          <div id="earlyBox" class="email-box">
+            <strong>Batch #1 Early-Access Spot Reserved ($39/yr Locked)</strong>
+            <div style="font-size:0.84rem;color:#1e3a8a;margin-top:4px;">Public billing opens for this cohort soon — leave your email to claim your Founder rate &amp; receive your mobile link (zero charge today).</div>
+            <form id="earlyForm">
+              <input id="earlyEmail" type="email" required placeholder="you@company.com" />
+              <button type="submit" class="btn btn-primary" style="padding:12px;">Send My Founder Pass Link</button>
+            </form>
+            <div id="earlyDone" style="display:none;margin-top:8px;font-weight:700;color:#0f766e;"></div>
+          </div>
+          <button type="button" id="reviseBtn" class="btn btn-ghost">&larr; Review My 3 Drills</button>
+        `;
+        document.getElementById('reviseBtn').onclick = () => { state.step = QUESTIONS.length; render(); };
+        document.getElementById('paywallBuyBtn').onclick = async () => {
+          const cfg = await cfgPromise;
+          logTelemetry('paywall_cta_click', { price_usd: cfg.yearly_price_usd || 39, zone });
+          if (cfg.telemetry_webhook_url) {
+            try {
+              fetch(cfg.telemetry_webhook_url, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event: 'paywall_cta_click', zone, utm: location.search, ts: new Date().toISOString() }),
+                mode: 'no-cors'
+              }).catch(() => {});
+            } catch (_) {}
+          }
+          const url = (cfg.checkout_url || '').trim();
+          if (url) {
+            const sep = url.includes('?') ? '&' : '?';
+            location.href = location.search ? `${url}${sep}${location.search.slice(1)}` : url;
+            return;
+          }
+          document.getElementById('earlyBox').classList.add('open');
+        };
+        document.getElementById('earlyForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const cfg = await cfgPromise;
+          const email = document.getElementById('earlyEmail').value.trim();
+          logTelemetry('early_access_email', { email, zone });
+          if (cfg.telemetry_webhook_url) {
+            try {
+              fetch(cfg.telemetry_webhook_url, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event: 'early_access_email', email, zone, utm: location.search, ts: new Date().toISOString() }),
+                mode: 'no-cors'
+              }).catch(() => {});
+            } catch (_) {}
+          }
+          document.getElementById('earlyForm').style.display = 'none';
+          const d = document.getElementById('earlyDone');
+          d.style.display = 'block';
+          d.textContent = `Reserved for ${email}. Look out for your DeskReset 5 founder invite.`;
+        };
+      }
+
+      if (new URLSearchParams(location.search).get('stats') === '1') {
+        const drawer = document.getElementById('statsDrawer');
+        drawer.style.display = 'block';
+        try {
+          const evs = JSON.parse(localStorage.getItem('deskreset_events') || '[]');
+          drawer.textContent = `LOCAL TELEMETRY (${evs.length} events):\n` + JSON.stringify(evs.slice(-10), null, 2);
+        } catch (err) {
+          drawer.textContent = String(err);
+        }
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
